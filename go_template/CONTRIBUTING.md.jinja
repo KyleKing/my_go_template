@@ -125,6 +125,7 @@ Automated by the Bump Version workflow.{% if project_name.startswith('gh-') %} *
 1. Land a `fix:` or `feat:` commit on `{{ development_branch }}`. Commit types commitizen does not bump (`docs:`, `build(deps):`) cut no tag and publish nothing.
 
 2. GitHub Actions will automatically:
+   - Wait for the CI workflow to pass on the pushed commit. A failed or cancelled run stops the release before any tag is cut, and goreleaser runs no tests of its own
    - Bump the version, update CHANGELOG.md, and push a `bump:` commit
    - Tag the new version
    - Run goreleaser to build binaries for Linux, macOS, Windows, and FreeBSD (amd64/arm64) and publish the release

@@ -128,6 +128,33 @@ would leave jj users with no guard at all, since `jj git push` runs no git hooks
 CI checks out the commit being tested with no `origin/HEAD`, so there the base is
 HEAD and the step checks nothing; the guard is local, as it was under hk 1.
 
+## A release waits for CI instead of testing inside goreleaser
+
+`bump_version.yml` and `ci.yml` start on the same push and neither depends on the
+other, and the `bump:` commit goreleaser builds is pushed with `GITHUB_TOKEN`, so
+CI never runs on it. A `go test` hook in `.goreleaser.yml` was therefore the only
+test a release had to pass. It ran on the release job's Ubuntu runner, outside
+mise, which is the wrong place for a project whose CI runs on macOS or whose tests
+need mise tools. wavez removed the hook for that reason and released untested.
+
+The bump job now waits for the CI run of the pushed commit, which tests on whatever
+runner and toolchain the project's CI uses. No copier question is needed. The
+costs:
+
+- any failed CI job blocks the release, lint and `ci:project` included
+- the release job occupies a runner while CI runs
+- a second push during the wait cancels the first CI run, so the first release run
+  fails and the queued run for the newer push releases both
+- `main` can move during the wait, where commitizen-action's `git pull` before its
+  push is expected to fail the run; the queued run then releases
+- a manual dispatch on a commit with no CI run (a `bump:` commit) needs
+  `gh workflow run ci.yml` first
+- dispatching `publish.yml` by hand runs no tests on the tag
+
+A `workflow_call` on `ci.yml` with `needs: ci` would run the suite twice on every
+push to `main`. A question that only drops the hook would leave nothing gating the
+release.
+
 ## Decisions recorded next to their code
 
 - The two-GOROOT failure from pairing `actions/setup-go` with `jdx/mise-action`

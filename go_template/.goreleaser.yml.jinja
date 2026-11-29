@@ -2,9 +2,9 @@
 version: 2
 
 before:
+  # No test hook: bump_version.yml waits for CI to pass before it tags.
   hooks:
     - go mod tidy
-    - go test ./...
 
 builds:
   - main: ./cmd/{{ project_name }}
