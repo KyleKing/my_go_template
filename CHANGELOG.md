@@ -1,3 +1,11 @@
+## v0.25.1 (2026-11-29)
+
+### Fix
+
+- **release**: wait for CI to pass instead of testing inside goreleaser
+- **demo**: match the usage line in either case
+- **template**: stop saying that CI runs on Linux only
+
 ## v0.25.0 (2026-11-29)
 
 ### Feat
