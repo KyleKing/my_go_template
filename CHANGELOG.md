@@ -1,3 +1,13 @@
+## v0.25.0 (2026-11-29)
+
+### Feat
+
+- **lint**: enable modernize for stdlib modernization checks
+
+### Fix
+
+- use postflight_steps in the Homebrew cask
+
 ## v0.24.4 (2026-11-25)
 
 ### Fix
