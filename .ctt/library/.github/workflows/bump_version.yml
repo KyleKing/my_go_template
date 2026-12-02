@@ -49,6 +49,7 @@ jobs:
           # because an expression whose middle operand is falsy falls through to
           # the right-hand side.
           prerelease: ${{ inputs.prerelease != 'none' && inputs.prerelease || '' }}
+          push: false
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
       # REVISION == PREVIOUS_REVISION means commitizen found no bumpable commits
@@ -65,6 +66,11 @@ jobs:
           # commitizen reports a bare version and writes the tag through its own
           # tag_format, so read the tag back rather than reconstructing the prefix.
           echo "tag=$(git tag --points-at HEAD | head -n1)" >> "$GITHUB_OUTPUT"
+
+      # One atomic push: a rejected branch push must not leave the tag behind.
+      - name: Push the bump commit and tag together
+        if: steps.bump.outputs.released == 'true'
+        run: git push --atomic origin "HEAD:main" "refs/tags/${{ steps.bump.outputs.tag }}"
 
       - name: Generate GitHub Release Notes
         if: steps.bump.outputs.released == 'true'
