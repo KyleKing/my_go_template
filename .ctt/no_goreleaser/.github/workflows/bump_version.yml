@@ -13,10 +13,10 @@ name: Bump Version
         type: choice
         options: [none, alpha, beta, rc]
 
-# Two runs on one push (a duplicate webhook delivery is enough) both compute the
-# same next version, and the loser fails pushing a tag that already exists.
-# Queue instead of cancelling: a cancelled run can leave the bump commit pushed
-# without its tag.
+# GitHub keeps one pending run per group and cancels the rest, so a burst of
+# pushes drops runs. A dropped or cancelled run can die after it tagged, so the
+# release step publishes the latest tag that has no release instead of trusting
+# the run that cut it.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
@@ -31,15 +31,24 @@ jobs:
     permissions:
       contents: write
     outputs:
-      released: ${{ steps.bump.outputs.released }}
+      released: ${{ steps.release.outputs.pending }}
       version: ${{ steps.bump.outputs.version }}
-      tag: ${{ steps.bump.outputs.tag }}
+      tag: ${{ steps.release.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
+      # A tag already on HEAD makes `cz bump` fail creating it again.
+      - name: Check whether HEAD is already tagged
+        id: head
+        run: |
+          if [ -n "$(git tag --points-at HEAD)" ]; then
+            echo "tagged=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Bump version and generate changelog
+        if: steps.head.outputs.tagged != 'true'
         uses: commitizen-tools/commitizen-action@338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff # master
         with:
           branch: main
@@ -72,9 +81,32 @@ jobs:
         if: steps.bump.outputs.released == 'true'
         run: git push --atomic origin "HEAD:main" "refs/tags/${{ steps.bump.outputs.tag }}"
 
+      # Publishes the latest tag on the branch that has no release, which is
+      # the tag this run cut or one an earlier run left behind. body.md exists
+      # only when this run bumped.
+      - name: Find the tag to release
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="$(git tag --merged HEAD --sort=-v:refname | head -n1)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ -z "$tag" ]; then
+            echo "pending=false" >> "$GITHUB_OUTPUT"
+          elif out="$(gh release view "$tag" --json tagName 2>&1)"; then
+            echo "pending=false" >> "$GITHUB_OUTPUT"
+          elif grep -q "release not found" <<<"$out"; then
+            echo "pending=true" >> "$GITHUB_OUTPUT"
+            git checkout --quiet --detach "$tag"
+          else
+            echo "$out" >&2
+            exit 1
+          fi
+
       - name: Generate GitHub Release Notes
-        if: steps.bump.outputs.released == 'true'
+        if: steps.release.outputs.pending == 'true'
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
-          body_path: body.md
-          tag_name: ${{ steps.bump.outputs.tag }}
+          body_path: ${{ hashFiles('body.md') != '' && 'body.md' || '' }}
+          generate_release_notes: ${{ hashFiles('body.md') == '' }}
+          tag_name: ${{ steps.release.outputs.tag }}
