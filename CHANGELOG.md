@@ -1,3 +1,9 @@
+## v0.27.0 (2026-12-02)
+
+### Feat
+
+- **release**: gate the tap deploy key behind a release environment and pin goreleaser
+
 ## v0.26.4 (2026-12-02)
 
 ### Fix
