@@ -1,3 +1,9 @@
+## v0.26.1 (2026-12-02)
+
+### Fix
+
+- **ci**: release the latest tag without a release and tolerate a tagged HEAD
+
 ## v0.26.0 (2026-12-02)
 
 ### Feat
