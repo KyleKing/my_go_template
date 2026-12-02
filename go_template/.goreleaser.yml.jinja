@@ -59,6 +59,8 @@ release:
   draft: false
   prerelease: auto
 
+{%- if visibility == 'public' %}
+
 homebrew_casks:
   - name: {{ project_name }}
     # Pushed over SSH with a deploy key scoped to the tap repo, since GitHub
@@ -71,6 +73,7 @@ homebrew_casks:
         private_key: '{{ "{{" }} envOrDefault "TAP_DEPLOY_KEY" "" {{ "}}" }}'
     homepage: {{ repository_provider }}/{{ repository_namespace }}/{{ project_name }}
     description: "{{ project_description }}"
+    license: MIT
     # Without the TAP_DEPLOY_KEY secret the tap push is skipped with a warning
     # and the rest of the release still publishes, so a project that has not
     # been provisioned yet needs no config change here.
@@ -82,4 +85,5 @@ homebrew_casks:
           on_macos do
             run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ "{{" }} .StagedPath {{ "}}" }}"], must_succeed: false
           end
+{%- endif %}
 {%- endif %}

@@ -4,11 +4,13 @@ version = "0.0.0"
 description = "{{ project_description }}"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
+license = "{% if visibility == 'private' %}FSL-1.1-MIT{% else %}MIT{% endif %}"
 authors = [{ name = "{{ author_name }}", email = "{{ author_email }}" }]
 classifiers = [
   "Development Status :: 3 - Alpha",
+{%- if visibility == 'public' %}
   "License :: OSI Approved :: MIT License",
+{%- endif %}
   "Operating System :: MacOS",
   "Operating System :: Microsoft :: Windows",
   "Operating System :: POSIX :: Linux",

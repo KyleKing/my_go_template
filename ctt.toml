@@ -28,6 +28,12 @@ module_path = "github.com/user_ctt/test-template"
 project_type = "cli"
 use_goreleaser = false
 
+[output.".ctt/private"]
+module_path = "github.com/user_ctt/test-template"
+project_type = "cli"
+use_goreleaser = true
+visibility = "private"
+
 [output.".ctt/python"]
 module_path = "github.com/user_ctt/test-template"
 project_type = "cli"

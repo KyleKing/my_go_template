@@ -84,7 +84,7 @@ _message_after_copy: |
       ```sh
       git add --all
       git commit --message 'feat: Initialize with my_go_template'
-      gh repo create "{{ project_name }}" --public --source=. --remote=origin --push
+      gh repo create "{{ project_name }}" --{{ visibility }} --source=. --remote=origin --push
       ```
 
 # ====== QUESTIONS ======
@@ -143,6 +143,14 @@ project_type:
     - cli
     - library
   default: cli
+
+visibility:
+  type: str
+  help: Repository visibility (public=MIT license and a Homebrew cask, private=FSL-1.1-MIT license and installs through mise)
+  choices:
+    - public
+    - private
+  default: public
 
 use_goreleaser:
   type: bool

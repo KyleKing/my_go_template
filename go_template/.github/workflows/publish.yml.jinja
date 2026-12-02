@@ -42,11 +42,11 @@ jobs:
           version: "~> v2"
           args: release --clean
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}{% endraw %}{% if visibility == 'public' %}{% raw %}
           # Deploy key for the Homebrew tap push. Unset until
           # scripts/provision-tap-deploy-key.sh has been run, which goreleaser
           # treats as "skip the tap" rather than as a failure.
-          TAP_DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}
+          TAP_DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}{% endraw %}{% endif %}{% raw %}
 {% endraw %}
 {%- endif %}
 {% raw %}  wheels:

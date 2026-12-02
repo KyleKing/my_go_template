@@ -38,3 +38,7 @@ mise run ci
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for full development workflow.
+
+## License
+
+[MIT](LICENSE)

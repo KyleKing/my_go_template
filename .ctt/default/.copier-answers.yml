@@ -14,3 +14,4 @@ publish_python: false
 repository_namespace: user_ctt
 repository_provider: https://github.com
 use_goreleaser: true
+visibility: public

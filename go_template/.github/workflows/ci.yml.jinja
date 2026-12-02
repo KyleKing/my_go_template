@@ -97,7 +97,7 @@ jobs:
             mise run ci:project
           else
             echo "No ci:project task defined; nothing project-specific to check."
-          fi
+          fi{% if visibility == 'public' %}
 
   benchmark:
     runs-on: ubuntu-latest
@@ -117,4 +117,4 @@ jobs:
         with:
           name: benchmark-results
           path: bench.txt
-          if-no-files-found: ignore
+          if-no-files-found: ignore{% endif %}

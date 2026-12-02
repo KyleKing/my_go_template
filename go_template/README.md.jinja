@@ -5,7 +5,19 @@
 ## Installation
 
 {% if project_type == 'cli' %}
-{% if use_goreleaser %}
+{% if use_goreleaser and visibility == 'private' %}
+### mise
+
+The repository is private, so mise needs a GitHub token to download release assets. It reads one from `gh` once `github.credential_command` is set:
+
+```bash
+mise settings set github.credential_command "gh auth token"
+mise use -g github:{{ repository_namespace }}/{{ project_name }}
+```
+
+### Go Install
+
+{% elif use_goreleaser %}
 ### GH CLI Extension
 
 > **Note:** Requires a [GitHub Release]({{ repository_provider }}/{{ repository_namespace }}/{{ project_name }}/releases) with precompiled binaries. See [CONTRIBUTING.md](CONTRIBUTING.md#releases) for creating the first release.
@@ -27,13 +39,17 @@ brew install --cask {{ repository_namespace }}/tap/{{ project_name }}
 ### Go
 {% endif %}
 
+{% if visibility == 'private' -%}
+`GOPRIVATE` makes Go skip the public module proxy and checksum database:
+
+{% endif -%}
 ```bash
-go install {{ module_path }}/cmd/{{ project_name }}@latest
+{% if visibility == 'private' %}GOPRIVATE={{ module_path }} {% endif %}go install {{ module_path }}/cmd/{{ project_name }}@latest
 ```
 {% elif project_type == 'library' %}
 
 ```bash
-go get {{ module_path }}
+{% if visibility == 'private' %}GOPRIVATE={{ module_path }} {% endif %}go get {{ module_path }}
 ```
 
 ### Usage
@@ -51,3 +67,7 @@ mise run ci
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for full development workflow.
+
+## License
+
+{% if visibility == 'private' %}[FSL-1.1-MIT](LICENSE){% else %}[MIT](LICENSE){% endif %}

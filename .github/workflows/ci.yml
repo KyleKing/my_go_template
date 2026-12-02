@@ -17,18 +17,27 @@ jobs:
             project_type: cli
             use_goreleaser: true
             publish_python: false
+            visibility: public
           - name: library
             project_type: library
             use_goreleaser: false
             publish_python: false
+            visibility: public
           - name: no_goreleaser
             project_type: cli
             use_goreleaser: false
             publish_python: false
+            visibility: public
           - name: python
             project_type: cli
             use_goreleaser: true
             publish_python: true
+            visibility: public
+          - name: private
+            project_type: cli
+            use_goreleaser: true
+            publish_python: false
+            visibility: private
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -51,6 +60,7 @@ jobs:
             --data project_type=${{ matrix.project_type }} \
             --data use_goreleaser=${{ matrix.use_goreleaser }} \
             --data publish_python=${{ matrix.publish_python }} \
+            --data visibility=${{ matrix.visibility }} \
             . "$RUNNER_TEMP/generated"
 
       - name: Template tasks that need bash declare it
