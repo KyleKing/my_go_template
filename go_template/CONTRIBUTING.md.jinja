@@ -66,7 +66,7 @@ under `bindings/`, because a mistake there kills the caller's interpreter instea
 raising.
 {%- endif %}
 
-Linting is configured in `.golangci.toml` with 40+ rules. Run `mise run format` to auto-fix.
+Linting is configured in `.golangci.toml`. Run `mise run format` to auto-fix.
 
 ## Git Workflow
 
@@ -118,13 +118,13 @@ brew install --cask {{ repository_namespace }}/tap/{{ project_name }}
 
 ## Releases
 
-Automated by the Bump Version workflow.{% if project_name.startswith('gh-') %} **Note:** the first release is required before users can run `gh extension install {{ repository_namespace }}/{{ project_name }}`.{% endif %}
+The Bump Version workflow releases automatically.{% if project_name.startswith('gh-') %} Users cannot run `gh extension install {{ repository_namespace }}/{{ project_name }}` until the first release exists.{% endif %}
 
 ### Creating a Release
 
 1. Land a `fix:` or `feat:` commit on `{{ development_branch }}`. Commit types commitizen does not bump (`docs:`, `build(deps):`) cut no tag and publish nothing.
 
-2. GitHub Actions will automatically:
+2. GitHub Actions then:
    - Wait for the CI workflow to pass on the pushed commit. A failed or cancelled run stops the release before any tag is cut, and goreleaser runs no tests of its own
    - Bump the version, update CHANGELOG.md, and push a `bump:` commit
    - Tag the new version

@@ -56,7 +56,7 @@ boundary, the wheel build, and the release matrix. Read it before touching anyth
 under `bindings/`, because a mistake there kills the caller's interpreter instead of
 raising.
 
-Linting is configured in `.golangci.toml` with 40+ rules. Run `mise run format` to auto-fix.
+Linting is configured in `.golangci.toml`. Run `mise run format` to auto-fix.
 
 ## Git Workflow
 
@@ -94,13 +94,13 @@ brew install --cask user_ctt/tap/test-template
 
 ## Releases
 
-Automated by the Bump Version workflow.
+The Bump Version workflow releases automatically.
 
 ### Creating a Release
 
 1. Land a `fix:` or `feat:` commit on `main`. Commit types commitizen does not bump (`docs:`, `build(deps):`) cut no tag and publish nothing.
 
-2. GitHub Actions will automatically:
+2. GitHub Actions then:
    - Wait for the CI workflow to pass on the pushed commit. A failed or cancelled run stops the release before any tag is cut, and goreleaser runs no tests of its own
    - Bump the version, update CHANGELOG.md, and push a `bump:` commit
    - Tag the new version

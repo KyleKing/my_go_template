@@ -56,7 +56,7 @@ boundary, the wheel build, and the release matrix. Read it before touching anyth
 under `bindings/`, because a mistake there kills the caller's interpreter instead of
 raising.
 
-Linting is configured in `.golangci.toml` with 40+ rules. Run `mise run format` to auto-fix.
+Linting is configured in `.golangci.toml`. Run `mise run format` to auto-fix.
 
 ## Git Workflow
 
