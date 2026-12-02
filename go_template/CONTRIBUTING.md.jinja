@@ -95,23 +95,8 @@ Or through mise, which runs the same thing:
 ```bash
 mise run dev [args]
 ```
-{%- if project_name.startswith('gh-') %}
 
-To test the actual `gh {{ project_name[3:] }} ...` invocation (the GitHub CLI strips the `gh-` prefix from the repository name) or a Homebrew install, use the released version rather than installing from this checkout:
-
-```bash
-gh extension install {{ repository_namespace }}/{{ project_name }}
-# or
-brew install --cask {{ repository_namespace }}/tap/{{ project_name }}
-```
-{%- else %}
-
-To test a Homebrew install, use the released version rather than installing from this checkout:
-
-```bash
-brew install --cask {{ repository_namespace }}/tap/{{ project_name }}
-```
-{%- endif %}
+To test a released install (a Homebrew cask{% if project_name.startswith('gh-') %} or the `gh {{ project_name[3:] }} ...` invocation, since the GitHub CLI strips the `gh-` prefix from the repository name{% endif %}), use the released version rather than installing from this checkout. Install steps are in the [README](README.md#installation).
 {%- endif %}
 {%- endif %}
 {% if use_goreleaser %}
@@ -141,13 +126,9 @@ The Bump Version workflow releases automatically.{% if project_name.startswith('
 
    Expect one line per binary. Names should read `{{ project_name }}-linux-amd64`, `{{ project_name }}-darwin-arm64`, `{{ project_name }}-windows-amd64.exe`, and so on.
 
-### Installing via Homebrew
+### Homebrew cask
 
-goreleaser builds the cask and pushes it to `{{ repository_provider }}/{{ repository_namespace }}/homebrew-tap` as part of the release, with the SHA256 values taken from the artifacts it just built:
-
-```bash
-brew install --cask {{ repository_namespace }}/tap/{{ project_name }}
-```
+goreleaser pushes the cask to `{{ repository_provider }}/{{ repository_namespace }}/homebrew-tap` as part of the release, with the SHA256 values taken from the artifacts it just built. Install steps are in the [README](README.md#homebrew).
 
 The push needs a `TAP_DEPLOY_KEY` secret scoped to the tap repo; run `scripts/provision-tap-deploy-key.sh` to create it. Without the secret the release still publishes every binary and skips the cask with a warning.
 {% else %}

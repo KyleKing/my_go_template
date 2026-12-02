@@ -85,11 +85,7 @@ Or through mise, which runs the same thing:
 mise run dev [args]
 ```
 
-To test a Homebrew install, use the released version rather than installing from this checkout:
-
-```bash
-brew install --cask user_ctt/tap/test-template
-```
+To test a released install (a Homebrew cask), use the released version rather than installing from this checkout. Install steps are in the [README](README.md#installation).
 
 
 ## Releases
@@ -117,13 +113,9 @@ The Bump Version workflow releases automatically.
 
    Expect one line per binary. Names should read `test-template-linux-amd64`, `test-template-darwin-arm64`, `test-template-windows-amd64.exe`, and so on.
 
-### Installing via Homebrew
+### Homebrew cask
 
-goreleaser builds the cask and pushes it to `https://github.com/user_ctt/homebrew-tap` as part of the release, with the SHA256 values taken from the artifacts it just built:
-
-```bash
-brew install --cask user_ctt/tap/test-template
-```
+goreleaser pushes the cask to `https://github.com/user_ctt/homebrew-tap` as part of the release, with the SHA256 values taken from the artifacts it just built. Install steps are in the [README](README.md#homebrew).
 
 The push needs a `TAP_DEPLOY_KEY` secret scoped to the tap repo; run `scripts/provision-tap-deploy-key.sh` to create it. Without the secret the release still publishes every binary and skips the cask with a warning.
 
