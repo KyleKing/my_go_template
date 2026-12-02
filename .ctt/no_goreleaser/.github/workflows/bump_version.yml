@@ -90,7 +90,8 @@ jobs:
 
       # Publishes the latest tag on the branch that has no release, which is
       # the tag this run cut or one an earlier run left behind. body.md exists
-      # only when this run bumped.
+      # only when this run bumped. MAKE_LATEST keeps GitHub's Latest release on
+      # the highest stable tag when a recovered or dispatched tag is older.
       - name: Find the tag to release
         id: release
         env:
@@ -103,6 +104,8 @@ jobs:
             exit 1
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          highest="$(git tag --sort=-v:refname | awk '!/-/ && !seen {print; seen=1}')"
+          echo "MAKE_LATEST=$([ "$tag" = "$highest" ] && echo true || echo false)" >> "$GITHUB_ENV"
           if [ -z "$tag" ]; then
             echo "pending=false" >> "$GITHUB_OUTPUT"
           elif out="$(gh release view "$tag" --json tagName 2>&1)"; then
@@ -122,3 +125,4 @@ jobs:
           body_path: ${{ hashFiles('body.md') != '' && 'body.md' || '' }}
           generate_release_notes: ${{ hashFiles('body.md') == '' }}
           tag_name: ${{ steps.release.outputs.tag }}
+          make_latest: ${{ env.MAKE_LATEST }}

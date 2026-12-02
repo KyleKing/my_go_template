@@ -35,6 +35,13 @@ jobs:
         with:
           go-version-file: go.mod
 
+      - name: Keep Latest on the highest stable tag
+        run: |
+          highest="$(git tag --sort=-v:refname | awk '!/-/ && !seen {print; seen=1}')"
+          echo "MAKE_LATEST=$([ "$TAG" = "$highest" ] && echo true || echo false)" >> "$GITHUB_ENV"
+        env:
+          TAG: ${{ inputs.tag }}
+
       - name: Build release binaries and publish release
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:

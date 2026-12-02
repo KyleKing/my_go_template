@@ -155,6 +155,19 @@ A `workflow_call` on `ci.yml` with `needs: ci` would run the suite twice on ever
 push to `main`. A question that only drops the hook would leave nothing gating the
 release.
 
+## Recovering a release is manual past the latest tag
+
+`bump_version.yml` publishes the latest tag that has no release and takes a `tag`
+dispatch input for any other. Both set `MAKE_LATEST` to `true` only when the tag is
+the highest stable semver tag, so releasing an older tag never moves GitHub's
+Latest release backwards.
+
+Looping over every unreleased tag was the other option. A step cannot loop over
+actions, so it needs a matrix or one dispatch per tag, and each tag builds and
+publishes unattended. The gap it closes is a cancelled run for a tag that a newer
+release has already passed, which costs nothing for anyone following Latest. The
+`tag` input recovers it on request.
+
 ## Decisions recorded next to their code
 
 - The two-GOROOT failure from pairing `actions/setup-go` with `jdx/mise-action`
