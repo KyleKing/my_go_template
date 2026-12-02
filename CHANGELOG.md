@@ -1,3 +1,9 @@
+## v0.26.2 (2026-12-02)
+
+### Fix
+
+- **ci**: release a named tag on dispatch
+
 ## v0.26.1 (2026-12-02)
 
 ### Fix
