@@ -1,3 +1,9 @@
+## v0.26.0 (2026-12-02)
+
+### Feat
+
+- derive license, Homebrew tap, install docs, and CI from a visibility question
+
 ## v0.25.3 (2026-12-02)
 
 ### Fix
