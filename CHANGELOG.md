@@ -1,3 +1,9 @@
+## v0.26.4 (2026-12-02)
+
+### Fix
+
+- **docs**: mark example names for slop-strata stale-prose
+
 ## v0.26.3 (2026-12-02)
 
 ### Fix
