@@ -45,6 +45,14 @@ local function actionPin(action: String, sourceFile: String, count: Int): Config
 }
 
 tools = new {
+  ["goreleaser"] = new {
+    resolver = "github-release"
+    resolverName = "goreleaser/goreleaser"
+    sites = new {
+      new Config.Site { file = bumpYml; pattern = #"version: "v(2\.[\d.]+)""#; expect = 1 }
+      new Config.Site { file = publishYml; pattern = #"version: "v(2\.[\d.]+)""#; expect = 1 }
+    }
+  }
   ["action-gh-release"] = new {
     resolver = "github-action"
     resolverName = "softprops/action-gh-release"
