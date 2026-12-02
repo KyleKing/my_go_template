@@ -1,3 +1,9 @@
+## v0.27.1 (2026-12-02)
+
+### Fix
+
+- exclude detest survivors from typos
+
 ## v0.27.0 (2026-12-02)
 
 ### Feat
