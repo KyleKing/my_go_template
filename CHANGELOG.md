@@ -1,3 +1,9 @@
+## v0.25.3 (2026-12-02)
+
+### Fix
+
+- **ci**: push the bump commit and its tag atomically
+
 ## v0.25.2 (2026-12-02)
 
 ### Fix
