@@ -1,3 +1,9 @@
+## v0.27.2 (2026-12-02)
+
+### Fix
+
+- **docs**: drop stale-prose ignore comments
+
 ## v0.27.1 (2026-12-02)
 
 ### Fix
