@@ -1,3 +1,9 @@
+## v0.26.3 (2026-12-02)
+
+### Fix
+
+- **ci**: keep Latest on the highest stable release
+
 ## v0.26.2 (2026-12-02)
 
 ### Fix
