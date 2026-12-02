@@ -12,6 +12,11 @@ name: Bump Version
         default: none
         type: choice
         options: [none, alpha, beta, rc]
+      tag:
+        description: Release this existing tag instead of bumping (default is the latest tag without a release)
+        required: false
+        default: ''
+        type: string
 
 # GitHub keeps one pending run per group and cancels the rest, so a burst of
 # pushes drops runs. A dropped or cancelled run can die after it tagged, so the
@@ -40,10 +45,12 @@ jobs:
           fetch-depth: 0
 
       # A tag already on HEAD makes `cz bump` fail creating it again.
-      - name: Check whether HEAD is already tagged
+      - name: Check whether the bump should be skipped
         id: head
+        env:
+          TAG_INPUT: ${{ inputs.tag }}
         run: |
-          if [ -n "$(git tag --points-at HEAD)" ]; then
+          if [ -n "$TAG_INPUT" ] || [ -n "$(git tag --points-at HEAD)" ]; then
             echo "tagged=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -88,8 +95,13 @@ jobs:
         id: release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_INPUT: ${{ inputs.tag }}
         run: |
-          tag="$(git tag --merged HEAD --sort=-v:refname | head -n1)"
+          tag="${TAG_INPUT:-$(git tag --merged HEAD --sort=-v:refname | head -n1)}"
+          if [ -n "$tag" ] && ! git rev-parse --quiet --verify "refs/tags/$tag" >/dev/null; then
+            echo "::error::No tag $tag"
+            exit 1
+          fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           if [ -z "$tag" ]; then
             echo "pending=false" >> "$GITHUB_OUTPUT"
