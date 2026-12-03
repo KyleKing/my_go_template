@@ -1,3 +1,9 @@
+## v0.28.0 (2026-12-03)
+
+### Feat
+
+- cap the Go build cache and add an install task
+
 ## v0.27.2 (2026-12-02)
 
 ### Fix
