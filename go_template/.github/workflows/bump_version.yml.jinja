@@ -170,7 +170,7 @@ jobs:
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           distribution: goreleaser
-          version: "v2.20.3"
+          version: "v2.20.4"
           args: release --clean ${{ hashFiles('body.md') != '' && '--release-notes body.md' || '' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}{% endraw %}{% if visibility == 'public' %}{% raw %}
@@ -183,7 +183,7 @@ jobs:
 {% raw %}
       - name: Generate GitHub Release Notes
         if: steps.release.outputs.pending == 'true'
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           body_path: ${{ hashFiles('body.md') != '' && 'body.md' || '' }}
           generate_release_notes: ${{ hashFiles('body.md') == '' }}

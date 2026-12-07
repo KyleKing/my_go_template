@@ -48,7 +48,7 @@ jobs:
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           distribution: goreleaser
-          version: "v2.20.3"
+          version: "v2.20.4"
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}{% endraw %}{% if visibility == 'public' %}{% raw %}
@@ -84,7 +84,7 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       # Wheels must run on macOS releases older than the runner, and the deployment
       # target is what the wheel tag claims.
@@ -136,7 +136,7 @@ jobs:
         with:
           ref: ${{ inputs.tag }}
 
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Build sdist
         run: uv build --sdist --out-dir dist
@@ -184,7 +184,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Resolve the published version
         run: echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
