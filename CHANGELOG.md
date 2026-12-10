@@ -1,3 +1,9 @@
+## v0.28.1 (2026-12-10)
+
+### Fix
+
+- accept a /vN major-version suffix on module_path
+
 ## v0.28.0 (2026-12-03)
 
 ### Feat
