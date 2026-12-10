@@ -23,6 +23,12 @@ jobs:
             use_goreleaser: false
             publish_python: false
             visibility: public
+          - name: major_version
+            module_path: github.com/user_ctt/test-template/v2
+            project_type: cli
+            use_goreleaser: true
+            publish_python: false
+            visibility: public
           - name: no_goreleaser
             project_type: cli
             use_goreleaser: false
@@ -56,7 +62,7 @@ jobs:
             --data "author_name=Carl The Template" \
             --data author_email=ctt@ctt.ctt \
             --data author_username=user_ctt \
-            --data module_path=github.com/user_ctt/test-template \
+            --data module_path=${{ matrix.module_path || 'github.com/user_ctt/test-template' }} \
             --data project_type=${{ matrix.project_type }} \
             --data use_goreleaser=${{ matrix.use_goreleaser }} \
             --data publish_python=${{ matrix.publish_python }} \

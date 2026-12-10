@@ -35,9 +35,10 @@ def validate_answers():
     namespace = answers.get("repository_namespace", "")
 
     errors = []
-    if not module_path.endswith("/" + project_name):
+    if not re.search(rf"/{re.escape(project_name)}(/v[2-9]|/v[1-9][0-9]+)?$", module_path):
         errors.append(
-            f"module_path '{module_path}' must end with '/{project_name}'. "
+            f"module_path '{module_path}' must end with '/{project_name}' "
+            f"or '/{project_name}/vN' (N >= 2). "
             f"Fix whichever answer is misspelled: the two names drive cmd/, the "
             f"binary, the module import path, and the release artifacts separately, "
             f"so a mismatch leaves the project half-renamed.",

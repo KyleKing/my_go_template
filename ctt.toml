@@ -23,6 +23,11 @@ module_path = "github.com/user_ctt/test-template"
 project_type = "library"
 use_goreleaser = false
 
+[output.".ctt/major_version"]
+module_path = "github.com/user_ctt/test-template/v2"
+project_type = "cli"
+use_goreleaser = true
+
 [output.".ctt/no_goreleaser"]
 module_path = "github.com/user_ctt/test-template"
 project_type = "cli"
