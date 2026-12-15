@@ -1,3 +1,9 @@
+## v0.28.2 (2026-12-15)
+
+### Fix
+
+- **ci**: drop a stale nolint:gosec and rename ruff rules, run Freshness monthly
+
 ## v0.28.1 (2026-12-10)
 
 ### Fix
