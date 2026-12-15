@@ -26,10 +26,10 @@ jobs:
           persist-credentials: false
 
       # sync_with_ctt.sh, the afterPatch hook, renders with uvx.
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       # pkl evaluates .doneram.pkl and mise answers the tool resolvers.
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
 
       - uses: kyleking/doneram@0be6415de5a3d8434098e6c1d1c7784c77a9f2ec # v3.2.4
         with:
@@ -62,10 +62,10 @@ jobs:
           persist-credentials: false
 
       # sync_with_ctt.sh, the afterPatch hook, renders with uvx.
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       # pkl evaluates .doneram.pkl and mise answers the tool resolvers.
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
 
       - uses: kyleking/doneram@0be6415de5a3d8434098e6c1d1c7784c77a9f2ec # v3.2.4
         with:
