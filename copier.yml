@@ -12,8 +12,8 @@ _skip_if_exists:
   - DESIGN.md
   - README.md
   - .config/mise.toml
-  - cmd/{{ project_name }}/main.go
-  - cmd/{{ project_name }}/main_internal_test.go
+  - cmd/{{ binary_name }}/main.go
+  - cmd/{{ binary_name }}/main_internal_test.go
   - doc.go
   - demo/stills.tape
   - go.mod
@@ -96,6 +96,11 @@ development_branch:
 project_name:
   type: str
   help: Your project name (lowercase, hyphens allowed)
+
+binary_name:
+  type: str
+  help: Command name users type, which names cmd/<name>, the binary inside each release archive, and `go install`'s output (release assets stay <project_name>-<os>-<arch>)
+  default: "{{ project_name }}"
 
 project_description:
   type: str

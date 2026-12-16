@@ -44,7 +44,7 @@ brew install --cask {{ repository_namespace }}/tap/{{ project_name }}
 
 {% endif -%}
 ```bash
-{% if visibility == 'private' %}GOPRIVATE={{ module_path }} {% endif %}go install {{ module_path }}/cmd/{{ project_name }}@latest
+{% if visibility == 'private' %}GOPRIVATE={{ module_path }} {% endif %}go install {{ module_path }}/cmd/{{ binary_name }}@latest
 ```
 {% elif project_type == 'library' %}
 

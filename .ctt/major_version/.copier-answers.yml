@@ -4,6 +4,7 @@ _src_path: ../../my_go_template
 author_email: ctt@ctt.ctt
 author_name: Carl The Template
 author_username: user_ctt
+binary_name: test-template
 copyright_date: '2026'
 development_branch: main
 module_path: github.com/user_ctt/test-template/v2

@@ -30,10 +30,10 @@ func report(err error, stderr io.Writer) int {
 }
 
 // help is what -h and --help print.
-const help = `{{ project_name }} - {{ project_description }}
+const help = `{{ binary_name }} - {{ project_description }}
 
 Usage:
-  {{ project_name }} [options]
+  {{ binary_name }} [options]
 
 Options:
   -h, --help     Show this help message
@@ -44,12 +44,12 @@ Options:
 // test can drive it in process.
 func run(args []string, stdout io.Writer) error {
 	// Replace this stub with the real entry point, delegating to internal/.
-	text := "{{ project_name }}: Not yet implemented\n"
+	text := "{{ binary_name }}: Not yet implemented\n"
 
 	if len(args) > 0 {
 		switch args[0] {
 		case "-v", "--version":
-			text = fmt.Sprintf("{{ project_name }} %s (commit: %s, built: %s)\n", version, commit, date)
+			text = fmt.Sprintf("{{ binary_name }} %s (commit: %s, built: %s)\n", version, commit, date)
 		case "-h", "--help":
 			text = help
 		}

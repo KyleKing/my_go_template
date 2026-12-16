@@ -44,6 +44,12 @@ jobs:
             use_goreleaser: true
             publish_python: false
             visibility: private
+          - name: short_binary
+            binary_name: tt
+            project_type: cli
+            use_goreleaser: true
+            publish_python: false
+            visibility: public
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -58,6 +64,7 @@ jobs:
           uvx copier copy --trust --defaults \
             --data development_branch=main \
             --data project_name=test-template \
+            --data binary_name=${{ matrix.binary_name || 'test-template' }} \
             --data "project_description=Generated in CI" \
             --data "author_name=Carl The Template" \
             --data author_email=ctt@ctt.ctt \

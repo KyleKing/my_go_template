@@ -22,13 +22,13 @@ fi
 
 [tasks.build]
 description = "Build binary"
-run = "go build -v -o {{ project_name }} ./cmd/{{ project_name }}"
+run = "go build -v -o {{ binary_name }} ./cmd/{{ binary_name }}"
 
 [tasks.ci]
 description = "Run all checks (used in GitHub Actions)"
 run = [
   "go test -v -coverprofile=coverage.out ./...",
-  "go build -v -o {{ project_name }} ./cmd/{{ project_name }}",
+  "go build -v -o {{ binary_name }} ./cmd/{{ binary_name }}",
 ]
 {%- else %}
 
@@ -94,7 +94,7 @@ done
 
 [tasks.dev]
 description = "Run from source (always reflects current code, no stale build)"
-run = "go run ./cmd/{{ project_name }}"
+run = "go run ./cmd/{{ binary_name }}"
 raw_args = true
 {%- endif %}
 
@@ -109,7 +109,7 @@ run = "hk fix --quiet"
 
 [tasks.install]
 description = "Install the binary, then cap the build cache"
-run = ["go install ./cmd/{{ project_name }}", { task = "cache:cap" }]
+run = ["go install ./cmd/{{ binary_name }}", { task = "cache:cap" }]
 {%- endif %}
 
 [tasks.lint]
@@ -216,22 +216,22 @@ run = "go tool cover -html=coverage.out"
 actionlint = "1.7.12"
 go = "{{ go_version }}"
 "go:github.com/golangci/golines" = "0.16.1"
-"golangci-lint" = "2.15.0"
-hk = "2.14.0"
+"golangci-lint" = "2.16.0"
+hk = "2.17.0"
 jq = "1.8.2"
 ls-lint = "2.3.2"
 "pipx:commitizen" = "4.20.1"
 "pipx:copier" = "9.19.1"
 # doneram explain feeds the doneram-fix-bump skill in .agents/skills.
-"github:kyleking/doneram" = "3.1.0"
+"github:kyleking/doneram" = "3.2.2"
 "pipx:yamllint" = "1.38.0"
 pkl = "0.33.1"
 {%- if publish_python %}
 python = "{{ python_version }}"
 {%- endif %}
-shellcheck = "0.11.0"
-tombi = "1.11.3"
-typos = "1.52.2"
+shellcheck = "0.12.0"
+tombi = "1.12.0"
+typos = "1.53.0"
 {%- if publish_python %}
-uv = "0.13.10"
+uv = "0.13.15"
 {%- endif %}

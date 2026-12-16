@@ -80,7 +80,7 @@ fixed by `git config --unset remote.origin.partialclonefilter` plus a
 ## Layout
 
 {% if project_type == 'cli' -%}
-The entry point lives in `cmd/{{ project_name }}/` and stays thin, delegating to
+The entry point lives in `cmd/{{ binary_name }}/` and stays thin, delegating to
 `internal/`. The compiler blocks imports of `internal/` from outside this module,
 so anything under it can change freely.
 {%- else -%}

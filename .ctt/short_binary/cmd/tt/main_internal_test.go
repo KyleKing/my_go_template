@@ -1,4 +1,3 @@
-{% if project_type == 'cli' -%}
 package main
 
 import (
@@ -20,7 +19,7 @@ func TestRun(t *testing.T) {
 		args []string
 	}{
 		{name: "no arguments", want: "Not yet implemented"},
-		{name: "version", args: []string{"--version"}, want: "{{ project_name }} dev (commit: none"},
+		{name: "version", args: []string{"--version"}, want: "tt dev (commit: none"},
 		{name: "help", args: []string{"-h"}, want: "Usage:"},
 	}
 
@@ -68,4 +67,3 @@ func TestReport(t *testing.T) {
 		t.Errorf("report(boom) = %d and wrote %q, want 1 and %q", code, stderr.String(), "Error: boom\n")
 	}
 }
-{%- endif %}

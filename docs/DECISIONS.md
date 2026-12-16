@@ -33,7 +33,7 @@ stop every later template fix from reaching them, without ever reporting that it
 had. A conflict is visible and usually a few lines to re-apply, so the template
 takes the loud failure over the quiet one. `_skip_if_exists` holds only files the
 template has nothing further to say about after the first render: `README.md`,
-`DESIGN.md`, `go.mod`, `.config/mise.toml`, and `cmd/{{ project_name }}/main.go`.
+`DESIGN.md`, `go.mod`, `.config/mise.toml`, and `cmd/{{ binary_name }}/main.go`.
 
 The resolution procedure lives in `go_template/AGENTS.md.jinja` so it reaches every
 generated project.
