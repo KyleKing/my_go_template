@@ -167,6 +167,14 @@ publish_python:
   help: Also ship this Go code as a Python package on PyPI (cgo c-shared library bound with ctypes)
   default: false
 
+git_object_format:
+  type: str
+  help: Object format of the project's git repository (`git rev-parse --show-object-format`). sha256 sets GIT_DEFAULT_HASH in mise so `copier update` can build its temporary repositories
+  choices:
+    - sha1
+    - sha256
+  default: sha1
+
 # ====== INTERNAL ======
 # Only the two language versions are answers, because they set the level a
 # generated project compiles and runs against and are a real per-project choice.

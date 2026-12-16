@@ -44,6 +44,12 @@ jobs:
             use_goreleaser: true
             publish_python: false
             visibility: private
+          - name: sha256
+            git_object_format: sha256
+            project_type: cli
+            use_goreleaser: true
+            publish_python: false
+            visibility: public
           - name: short_binary
             binary_name: tt
             project_type: cli
@@ -74,6 +80,7 @@ jobs:
             --data use_goreleaser=${{ matrix.use_goreleaser }} \
             --data publish_python=${{ matrix.publish_python }} \
             --data visibility=${{ matrix.visibility }} \
+            --data git_object_format=${{ matrix.git_object_format || 'sha1' }} \
             . "$RUNNER_TEMP/generated"
 
       - name: Template tasks that need bash declare it

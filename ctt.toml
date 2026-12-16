@@ -56,3 +56,9 @@ binary_name = "tt"
 module_path = "github.com/user_ctt/test-template"
 project_type = "cli"
 use_goreleaser = true
+
+[output.".ctt/sha256"]
+git_object_format = "sha256"
+module_path = "github.com/user_ctt/test-template"
+project_type = "cli"
+use_goreleaser = true

@@ -203,3 +203,38 @@ jobs:
         run: gh workflow run publish.yml -f tag="${{ steps.release.outputs.tag }}"
 {%- endraw %}
 {%- endif %}
+{%- if use_goreleaser and visibility == 'public' and not publish_python %}
+
+  # goreleaser pushes the tap commit before bump-version ends, so the cask is
+  # installable as soon as this job starts.
+  install-check:
+    needs: bump-version
+{% raw %}    if: needs.bump-version.outputs.released == 'true'
+{%- endraw %}
+    runs-on: macos-15
+    name: Install the released cask on macOS
+    permissions:
+      contents: read
+    steps:
+      - name: Install the cask
+        run: brew install --cask {{ repository_namespace }}/tap/{{ project_name }}
+
+      - name: Check that no quarantine remains
+        run: |
+          binary="$(readlink -f "$(which {{ binary_name }})")"
+          attrs="$(xattr -l "$binary")"
+          echo "$attrs"
+          if grep -q com.apple.quarantine <<<"$attrs"; then
+            echo "::error::$binary is still quarantined"
+            exit 1
+          fi
+
+      - name: Run the released binary
+        env:
+{% raw %}          TAG: ${{ needs.bump-version.outputs.tag }}
+{%- endraw %}
+        run: |
+          out="$({{ binary_name }} --version)"
+          echo "$out"
+          grep -qF "${TAG#v}" <<<"$out"
+{%- endif %}
