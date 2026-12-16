@@ -1,3 +1,9 @@
+## v0.29.0 (2026-12-16)
+
+### Feat
+
+- check the released cask on macOS and set GIT_DEFAULT_HASH for sha256 repositories
+
 ## v0.28.3 (2026-12-16)
 
 ### Fix
