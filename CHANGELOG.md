@@ -1,3 +1,9 @@
+## v0.29.1 (2026-12-16)
+
+### Fix
+
+- **mise**: render no blank line before the sha256 env block
+
 ## v0.29.0 (2026-12-16)
 
 ### Feat
