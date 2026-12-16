@@ -50,6 +50,7 @@ mise run ci
 | `visibility` | `public` | public: MIT license, Homebrew cask, benchmark job. private: FSL-1.1-MIT license, mise install docs, no tap, no benchmark job |
 | `use_goreleaser` | `true` | Include release automation |
 | `publish_python` | `false` | Also ship the Go code as a PyPI package (cgo c-shared + ctypes) |
+| `git_object_format` | `sha1` | Git hash algorithm of the repository. Cannot be switched later without a history rewrite, see [docs/git-object-format.md](docs/git-object-format.md) |
 
 ## Generated Files
 
