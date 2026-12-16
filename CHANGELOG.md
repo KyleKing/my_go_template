@@ -1,3 +1,12 @@
+## v0.28.3 (2026-12-16)
+
+### Fix
+
+- **ci**: run golangci-lint through mise so the pin lives in one place
+- keep the golangci-lint-action version in step with the mise pin
+- avoid shellcheck 0.12 SC2337 in the ci.yml project-checks step
+- pin hk 2.17 and refresh tool pins, add binary_name so the command can differ from the project name
+
 ## v0.28.2 (2026-12-15)
 
 ### Fix
