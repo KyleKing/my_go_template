@@ -18,6 +18,14 @@ copier-template-tester. They are generated output. Never hand-edit them, run
 are invisible to it and render as empty. Commit new template files before running the
 sync, or the new variant comes out wrong.
 
+## Workflow
+
+Work trunk-based on `main`: no feature branches and no pull requests for the
+maintainer's own changes. Commit small Conventional Commits straight to `main` and
+push. Pushing is the release step, because the Bump Version workflow cuts a release
+for every `feat`, `fix`, or `perf` commit, so fetch and rebase before pushing.
+Contributors other than the maintainer fork the repository and open a pull request.
+
 ## Improvements flow back from children
 
 Generated projects diverge from the template on purpose. When a `copier update`
