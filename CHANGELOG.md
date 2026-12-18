@@ -1,3 +1,9 @@
+## v0.29.3 (2026-12-18)
+
+### Fix
+
+- **mise**: install binary into the global Go's bin dir
+
 ## v0.29.2 (2026-12-16)
 
 ### Fix
