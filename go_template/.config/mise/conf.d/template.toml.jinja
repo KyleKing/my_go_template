@@ -113,8 +113,11 @@ run = "hk fix --quiet"
 {%- if project_type == 'cli' %}
 
 [tasks.install]
-description = "Install the binary, then cap the build cache"
-run = ["go install ./cmd/{{ binary_name }}", { task = "cache:cap" }]
+description = "Install the binary into the global Go's bin dir, then cap the build cache"
+run = [
+  "GOBIN=\"$(cd ~ && mise where go)/bin\" go install ./cmd/{{ binary_name }}",
+  { task = "cache:cap" },
+]
 {%- endif %}
 
 [tasks.lint]
