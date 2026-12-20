@@ -61,6 +61,10 @@ The maintainer works trunk-based on `main`: no feature branches and no pull requ
 for personal projects. Commit small Conventional Commits straight to `main` and push.
 Contributors other than the maintainer fork the repository and open a pull request.
 
+The `owner-main-only` pre-commit step refuses a commit on any other branch when
+`origin` belongs to the local `gh` login. `jj git push` runs no git hooks, so jj users
+are covered by this convention only.
+
 Pushing is the release step. `bump_version.yml` runs on every push to `main` whose
 head commit is not itself a `bump:` commit, and a release-worthy commit (`feat`, `fix`, `perf`) lands a
 `bump: version` commit and tag once CI passes on your push. That means
