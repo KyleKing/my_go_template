@@ -1,3 +1,9 @@
+## v0.31.0 (2026-12-21)
+
+### Feat
+
+- **freshness**: auto-merge the updates PR once its checks pass
+
 ## v0.30.0 (2026-12-20)
 
 ### Feat
