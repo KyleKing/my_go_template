@@ -92,7 +92,8 @@ jobs:
           client-id: ${{ secrets.DONERAM_APP_CLIENT_ID }}
           private-key: ${{ secrets.DONERAM_APP_PRIVATE_KEY }}
 
-      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+      - id: pr
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         if: steps.check.outputs.has_upgrades == 'true'
         with:
           token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
@@ -100,3 +101,17 @@ jobs:
           draft: true
           title: ${{ steps.check.outputs.title }}
           body: ${{ steps.check.outputs.body }}
+
+      - if: >-
+          steps.pr.outputs.pull-request-number &&
+          matrix.group == 'updates' &&
+          github.repository_owner == 'KyleKing'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+        run: |
+          set -euo pipefail
+          timeout 300 bash -c 'until [ "$(gh pr checks "$PR" --json name --jq length)" -gt 0 ]; do sleep 10; done'
+          gh pr checks "$PR" --watch --fail-fast
+          gh pr ready "$PR"
+          gh pr merge "$PR" --auto --squash
